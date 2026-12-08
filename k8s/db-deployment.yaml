@@ -16,18 +16,24 @@ spec:
       containers:
       - name: postgres
         image: postgres:15-alpine
+        ports:
+        - containerPort: 5432
         env:
+        - name: POSTGRES_USER
+          value: postgres
         - name: POSTGRES_PASSWORD
           valueFrom:
             secretKeyRef:
               name: db-secret
               key: postgres-password
-        ports:
-        - containerPort: 5432
+        - name: POSTGRES_DB
+          value: postgres
         volumeMounts:
-        - name: db-storage
+        - name: postgres-storage
           mountPath: /var/lib/postgresql/data
+      imagePullSecrets:
+      - name: regcred
       volumes:
-      - name: db-storage
+      - name: postgres-storage
         persistentVolumeClaim:
           claimName: db-pvc
