@@ -1,0 +1,32 @@
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local Ollama",
+      "options": {
+        "baseURL": "http://localhost:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "gpt-oss-coding": {
+          "name": "GPT-OSS 20B Coding",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        },
+        "devstral-coding": {
+          "name": "Devstral Small 2 24B",
+          "limit": {
+            "context": 8192,
+            "output": 2048
+          }
+        }
+      }
+    }
+  },
+  "model": "ollama-local/devstral-coding",
+  "small_model": "ollama-local/devstral-coding"
+}
