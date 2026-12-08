@@ -1,12 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Note Taking App</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note Landing Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body{background:#f8f9fa;}
+    .hero{background:#007bff;color:white;padding:2rem 0;margin-bottom:2rem;}
+    .hero h1{margin:0;font-size:2.5rem;}
+  </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <header class="hero text-center">
+    <div class="container">
+      <h1>Welcome to the Note App</h1>
+      <p class="lead">Create, view, and manage your notes easily.</p>
+    </div>
+  </header>
+
+  <div class="container mb-5">
+    <h2>Add a Note</h2>
+    <form id="noteForm" class="mb-4">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" id="title" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label for="content" class="form-label">Content</label>
+        <textarea id="content" class="form-control" rows="3" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Note</button>
+    </form>
+
+    <h2>Existing Notes</h2>
+    <div id="notesList" class="list-group"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('noteForm');
+    const notesList = document.getElementById('notesList');
+
+    async function fetchNotes() {
+      try {
+        const res = await fetch('/api/api/notes');
+        const data = await res.json();
+        notesList.innerHTML = '';
+        data.forEach(note => {
+          const item = document.createElement('div');
+          item.className = 'list-group-item';
+          item.innerHTML = `<h5>${note.title}</h5><p>${note.content}</p><small>${new Date(note.created_at).toLocaleString()}</small>`;
+          notesList.appendChild(item);
+        });
+      } catch (e) {
+        console.error('Failed to fetch notes', e);
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const content = document.getElementById('content').value.trim();
+      if (!title || !content) return;
+
+      try {
+        await fetch('/api/api/notes', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({title, content})
+        });
+        form.reset();
+        fetchNotes();
+      } catch (e) {
+        console.error('Failed to save note', e);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', fetchNotes);
+  </script>
 </body>
 </html>
