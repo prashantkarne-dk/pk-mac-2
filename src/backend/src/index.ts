@@ -12,14 +12,14 @@ const pool = new Pool({
   database: process.env.DB_NAME,
 });
 
-app.get("/healthz", (_, res) => res.sendStatus(200));
+app.get("/api/healthz", (_, res) => res.sendStatus(200));
 
-app.get("/notes", async (_, res) => {
+app.get("/api/notes", async (_, res) => {
   const { rows } = await pool.query("SELECT * FROM notes ORDER BY id DESC");
   res.json(rows);
 });
 
-app.post("/notes", async (req, res) => {
+app.post("/api/notes", async (req, res) => {
   const { title, content } = req.body;
   const { rows } = await pool.query(
     "INSERT INTO notes (title, content) VALUES ($1, $2) RETURNING *",

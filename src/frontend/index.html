@@ -43,7 +43,7 @@
 
     async function fetchNotes() {
       try {
-        const res = await fetch('/api/api/notes');
+        const res = await fetch('/api/notes');
         const data = await res.json();
         notesList.innerHTML = '';
         data.forEach(note => {
@@ -64,7 +64,7 @@
       if (!title || !content) return;
 
       try {
-        await fetch('/api/api/notes', {
+        await fetch('/api/notes', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({title, content})
